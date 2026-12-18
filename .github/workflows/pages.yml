@@ -1,0 +1,52 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Site updated"]
+    types: [completed]
+    branches: [site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: landing
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: site
+          path: website
+          persist-credentials: false
+      - name: Assemble Pages
+        run: |
+          test -f landing/docs/index.html
+          test -f website/docs/index.html
+          test -f website/docs/app.html
+          mkdir -p public/site
+          cp -R landing/docs/. public/
+          cp -R website/docs/. public/site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
