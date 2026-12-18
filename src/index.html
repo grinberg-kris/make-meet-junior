@@ -1924,12 +1924,19 @@
                         <i class="dim"></i>
                         <i class="contours"></i>
                         <div class="plate-in">
-                            <h2 class="display-1">Попробуй. Потом решай.</h2>
-                            <p>
-                                Одна задача на&nbsp;2–4&nbsp;часа. Остановиться можно
-                                в&nbsp;любой момент.
-                            </p>
-                            <a class="btn primary big" href="#catalog">Выбрать пробу</a>
+                            <h2 class="display-1" id="subscribe">Узнай о&nbsp;запуске</h2>
+                            <p>Оставь почту, и&nbsp;мы напишем, когда откроются первые пробы.</p>
+                            <form id="signup" method="post" action="https://formspree.io/f/xnpvbznv" aria-labelledby="subscribe">
+                                <div class="signup-row">
+                                    <input type="email" name="email" aria-label="Электронная почта"
+                                        autocomplete="email" placeholder="Твоя почта" maxlength="254"
+                                        pattern=".+@.+[.].+" required />
+                                    <button class="btn primary big" type="submit" disabled>Уведомить меня</button>
+                                </div>
+                                <small>Нажимая кнопку, ты соглашаешься получить письмо о&nbsp;запуске Make.Meet junior. Адрес передаётся через Formspree.</small>
+                                <output role="status" aria-live="polite"></output>
+                            </form>
+                            <a class="signup-back" href="#catalog">Посмотреть пробы</a>
                         </div>
                     </section>
                 </section>

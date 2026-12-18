@@ -1,4 +1,5 @@
 import './index.css'
+import './signup'
 import { createAura } from './aura'
 
 const byId = (s) => document.getElementById(s),

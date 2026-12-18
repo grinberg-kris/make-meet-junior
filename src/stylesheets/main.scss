@@ -1219,3 +1219,39 @@ html {
 .timeline-bar {
     text-align: left;
 }
+
+#signup {
+    max-width: 610px;
+    margin: 0 auto 20px;
+}
+.signup-row {
+    display: flex;
+    gap: 10px;
+}
+.signup-row input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ffffff99;
+    border-radius: 999px;
+    background: #000c4570;
+    color: white;
+    font: inherit;
+    font-size: 18px;
+    padding: 16px 22px;
+}
+.signup-row input::placeholder { color: #ffffffcf; }
+.signup-row :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+#signup small {
+    display: block;
+    margin: 16px auto 0;
+    max-width: 52ch;
+    font-size: 14px;
+    line-height: 1.45;
+}
+#signup output:not(:empty) { display: block; margin-top: 16px; font-weight: 600; }
+.signup-back { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 680px) {
+    .signup-row { flex-direction: column; }
+    #signup .btn, .signup-row input { width: 100%; max-width: none; }
+}
+#signup [hidden] { display: none; }
