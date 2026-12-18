@@ -1,0 +1,10 @@
+name: Site updated
+on:
+  push:
+    branches: [site]
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Site updated at $GITHUB_SHA"
