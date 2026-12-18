@@ -1,0 +1,77 @@
+.marker {
+    position: relative;
+    display: inline-block;
+    --mc: var(--c);
+}
+.plate .marker,
+.calm .marker {
+    --mc: var(--sky);
+}
+.marker svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 3;
+}
+.marker path {
+    fill: none;
+    stroke: var(--mc);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1s 0.1s ease;
+}
+.mode-process .marker path {
+    stroke-dashoffset: 0;
+}
+
+.marquee-wrap {
+    margin-top: 36px;
+    padding: 18px 0;
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+.marquee {
+    min-width: 0;
+    color: var(--c);
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.035em;
+    text-transform: lowercase;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.marquee div {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+}
+.marquee span {
+    display: block;
+    flex: none;
+    padding-right: 0.28em;
+}
+.marquee.reverse div {
+    animation-direction: reverse;
+    animation-duration: 38s;
+}
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+.reveal {
+    transform: translateY(26px) scale(0.99);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+    transform: none;
+}
